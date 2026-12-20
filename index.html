@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Break That Egg!</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#8fdbef;color:#fff8df;font:bold 17px system-ui;user-select:none;touch-action:none}
+canvas{position:absolute;inset:0;cursor:pointer}
+header,footer,nav,#tray{display:flex;align-items:center;gap:10px}
+header{position:absolute;top:3%;left:3%;right:3%;justify-content:space-between;pointer-events:none}
+h1{margin:0;transform:rotate(-6deg);font:1000 clamp(22px,3.4vw,52px)/.91 system-ui;letter-spacing:-2px;text-align:center;color:#fff9d9;-webkit-text-stroke:.16em #242440;paint-order:stroke fill;text-shadow:0 .105em #242440}
+em{font-style:normal;color:#ffcb48;font-size:1.4em}
+button,footer,#status{color:inherit;background:#262640;border:3px solid #171832;border-radius:18px;box-shadow:0 4px #171832, inset 0 2px #ffffff30}
+button{font:inherit;cursor:pointer;padding:10px 16px;pointer-events:auto}
+button:active{transform:translateY(3px)}button:hover{filter:brightness(1.13)}
+nav button{padding:9px;width:46px;height:46px;border-radius:50%}
+svg{width:22px;fill:currentColor}
+footer{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);padding:10px 12px 10px 19px;width:max-content;max-width:97%;text-align:center}
+#action,.on{background:#ffcc50;color:#251b30;box-shadow:inset 0 -4px #eb8b32, inset 0 3px #ffeb94;white-space:nowrap}
+#status{position:absolute;left:50%;transform:translateX(-50%);top:4%;padding:8px 16px;text-align:center;font-size:15px}
+progress{display:block;height:9px;width:100%;margin-top:6px;accent-color:#55ebc3}
+[hidden]{display:none!important}
+#tray button{padding:8px;font-size:14px}
+@media(max-width:720px),(max-height:520px){body{font-size:14px}footer{padding:6px;gap:4px;flex-wrap:wrap;justify-content:center}#tray{gap:2px}#tray button{font-size:12px;padding:7px 5px}button{padding:8px}#status{font-size:12px;top:12%}body.play h1{visibility:hidden}body.play #status{left:3%;transform:none;top:3%}nav button{width:39px;height:39px;padding:6px}}
+</style></head>
+<body>
+<canvas aria-label="Village square. Tap to walk, collect tools and strike the egg."></canvas>
+<header><h1>BREAK THAT<br><em>EGG!</em></h1><nav>
+<button id="sound" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zm13-2q5 5 0 10l-1-2q3-3 0-6zm3-3q9 8 0 16l-1-2q7-6 0-12z"/></svg></button>
+<button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button></nav></header>
+<div id="status" hidden><span></span><progress></progress></div>
+<footer><div id="msg" aria-live="polite">Entering the square…</div><div id="tray" hidden></div><button id="action" hidden></button></footer>
+<script type="module" src="./src/main.js"></script></body></html>
